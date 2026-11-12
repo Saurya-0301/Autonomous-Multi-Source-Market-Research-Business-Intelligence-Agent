@@ -1,0 +1,35 @@
+# Environment and editor state
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/*.py[cod]
+backend/.pytest_cache/
+backend/research_agent.db
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Generated reports
+outputs/
+
+# Local logs, caches, and research databases
+*.log
+*.tsbuildinfo
+**/__pycache__/
+**/.pytest_cache/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Personal academic deliverables and temporary authoring files
+deliverables/
+work/
+docs/build_member1_template_report.py
