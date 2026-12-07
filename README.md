@@ -1,265 +1,359 @@
 <div align="center">
 
-# 🧠 Autonomous Multi-Source Market Research & Business Intelligence Agent
+# 🧠 MarketMind AI
 
-**An Evidence-First, Adaptive Multi-Agent Workflow for Verifiable Business Intelligence**
+### **Autonomous Market Intelligence & Strategic Decision Platform**
 
-[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+*Transform complex business questions into evidence-verified market intelligence, knowledge graphs, quantitative analytics, scored opportunities, and 16-section cited DOCX/PDF reports.*
+
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=000000)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Google Gemini](https://img.shields.io/badge/Google_Gemini-GenAI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![Tavily](https://img.shields.io/badge/Tavily_Search-API-2563EB?style=for-the-badge)](https://tavily.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-SQLAlchemy_2.0-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![SQLAlchemy 2.0](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
+[![Recharts](https://img.shields.io/badge/Recharts-3.10-22B5BF?style=for-the-badge)](https://recharts.org/)
+[![Groq / Gemini](https://img.shields.io/badge/LLM-Groq_%7C_Gemini-F55036?style=for-the-badge)](https://groq.com/)
+[![Tavily](https://img.shields.io/badge/Search-Tavily_Live-2563EB?style=for-the-badge)](https://tavily.com/)
+[![n8n Workflow](https://img.shields.io/badge/Automation-n8n_Workflow-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](workflows/README.md)
+[![Pytest](https://img.shields.io/badge/Tests-37_Passing-22C55E?style=for-the-badge&logo=pytest&logoColor=white)](#-testing--verification)
 
-*Decompose complex business queries into prioritized tasks, gather multi-source web evidence, audit numeric claims for corroboration & conflicts, recover from insufficient data, and export cited DOCX intelligence reports.*
-
-[Overview](#-overview) • [System Architecture](#-system-architecture) • [Tech Stack](#-technology-stack) • [Key Features](#-key-features--member-ownership) • [API Reference](#-api-reference) • [Getting Started](#-getting-started)
+<p>
+  <a href="#-live-platform-screenshots">Screenshots</a> •
+  <a href="#-why-marketmind-ai">Why MarketMind AI</a> •
+  <a href="#-complete-technology-stack-explained">Tech Stack Explained</a> •
+  <a href="#-system-architecture">Architecture</a> •
+  <a href="#-n8n-workflow-automation">n8n Workflow</a> •
+  <a href="#-api-reference-apiv1">API Reference</a> •
+  <a href="#-quick-start">Quick Start</a>
+</p>
 
 </div>
 
 ---
 
-## 📖 Overview
+## 🌟 Why MarketMind AI?
 
-Traditional LLM-based market research assistants often suffer from **unverifiable claims**, **lost state during long-horizon workflows**, and **silent synthesis of conflicting statistics**.
+Most AI research tools are either **stateless chat wrappers** or **brittle linear prompt chains** (`Planner → Search → Summary`) that hallucinate numbers, hide conflicting statistics, and lose context across runs.
 
-The **Autonomous Multi-Source Market Research & Business Intelligence Agent** solves these challenges by enforcing an **evidence-first, stateful pipeline**. Instead of producing transient chat responses, every stage—from task decomposition and web search attempts to numeric claim extraction, conflict detection, plan revisions, and final DOCX report generation—is persisted in a relational SQLite store and surfaced in an interactive Next.js analytics dashboard.
+**MarketMind AI** is engineered as a **Knowledge-Centric, Feedback-Driven Autonomous Intelligence Platform** that works across **any industry** (Electric Vehicles, AI, FinTech, Healthcare, Renewable Energy, SaaS, E-Commerce, Telecom, Manufacturing):
 
-> **Demonstration Domain:** The initial showcase evaluates commercial opportunities, policy frameworks, competitor positioning, charging infrastructure, and risks in the **Indian Electric Vehicle (EV) Market**.
+- **Decision-First Intent Modeling** — Converts open-ended questions into structured `ResearchSpecification` contracts (`research_type`, `industry`, `geography`, `time_horizon`, `decision`, `objectives`, `competitors`) before searching.
+- **Fault-Tolerant Signal Acquisition** — Pluggable `SourceAdapter` registry (Live Tavily Search, Web Extractor, Company Sites, Public Reports, plus explicit `[MOCK]` mode) with SSRF protection, URL canonicalization, HTML cleaning, and deduplication.
+- **Unified Polyglot Knowledge Layer** — Combines relational persistence (**SQLite / PostgreSQL**), an entity-relationship **Knowledge Graph** (**Neo4j / Local Graph**), and cross-session **Semantic Vector Search** (**Qdrant / Local Cosine Index**).
+- **Deterministic Python Quantitative Analytics** — Never lets an LLM hallucinate arithmetic; computes TAM/SAM/SOM, CAGR, trend lifecycle stages, competitor benchmarks, and guarded linear forecasts in Python.
+- **Source-Independence Confidence Engine** — Detects syndicated duplicates and preserves statistical contradictions (`>15%` variance) explicitly instead of silently averaging them away.
+- **Bounded Autonomous Feedback Loop** — Evaluates evidence gaps, prioritizes them by `(decision_criticality × severity) / cost`, and autonomously replans within strict `ResearchBudget` limits.
+- **16-Section Cited DOCX & PDF Reports** — Generates executive dossiers with clickable/canonical `[S1]`–`[Sn]` references and explicit epistemic labels (`[FACT]`, `[ESTIMATE]`, `[PREDICTION]`, `[AI INTERPRETATION]`, `[ASSUMPTION]`).
+
+---
+
+## 📸 Live Platform Screenshots
+
+### 1. Research Intake Workspace & Decision-First Specification
+> Live provider status (`API READY`, `Live Providers Active`), 10-phase module indicators, domain-independent research intake, and structured intent specification.
+
+![MarketMind AI Hero and Research Intake Workspace](docs/screenshots/01-hero-and-intake.png)
+
+### 2. Executive Intelligence Command Center
+> 8 real-time KPI cards, Claim Verification Distribution donut chart, Opportunity Score Factor Breakdown bar chart, one-click **⚡ Run Full Autonomous Pipeline**, and instant **DOCX / PDF** export actions.
+
+![MarketMind AI Executive Intelligence Dashboard](docs/screenshots/02-executive-dashboard.png)
+
+### 3. Interactive Knowledge Graph Explorer
+> Entity filtering (`market`, `company`, `technology`, `policy`, `investor`) and directed relationship mapping (`OPERATES_IN`, `COMPETES_WITH`, `ENABLES`, `AFFECTS`, `SUPPORTED_BY`).
+
+![MarketMind AI Interactive Knowledge Graph Explorer](docs/screenshots/03-knowledge-graph-explorer.png)
+
+### 4. 16-Section Cited Report Generator & Export History
+> Blueprint of all 16 structured sections, epistemic classification tags, and persisted DOCX/PDF generation history with file sizes and data-limitation indicators.
+
+![MarketMind AI 16-Section Cited Report Export](docs/screenshots/04-reports-and-export.png)
+
+### 5. Strategic Decision Intelligence (Opportunities, Risks, Scenarios & Recommendations)
+> Multi-factor explainable opportunity scoring (`0–100`), categorized risk matrix with mitigations, optimistic/base/pessimistic scenarios, and prioritized recommendations.
+
+![MarketMind AI Strategic Decision Intelligence](docs/screenshots/05-strategic-decisions.png)
+
+---
+
+## 🛠️ Complete Technology Stack Explained
+
+Every library and service in MarketMind AI was chosen for a specific architectural responsibility — with **zero-setup local fallbacks** and **full Docker production parity**.
+
+### 🖥️ Frontend — Intelligence Presentation Layer
+
+| Technology | Version | Role & Why It Was Chosen |
+| :--- | :--- | :--- |
+| **Next.js (App Router)** | `16.4.5` | Full-stack React framework with **Turbopack** (`workerThreads` runtime strategy) for instant HMR, modular route layouts, and optimized production builds. |
+| **React** | `19.3.0` | Powers the interactive 8-tab Executive Command Center, live state transitions, clickable source explorer, and follow-up Q&A session investigator. |
+| **TypeScript** | `^5.0` | Strict end-to-end static typing across all 24+ API contracts (`src/types/research.ts`), preventing frontend/backend payload drift. |
+| **Tailwind CSS** | `^4.0` | Utility-first dark-mode executive BI design system with responsive grids, semantic status badges, and zero CSS bloat. |
+| **Recharts** | `^3.10.1` | Declarative SVG charting library rendering Claim Verification Pie charts, Opportunity Factor Horizontal Bar charts, Trend Radar charts, and Competitor Presence benchmarks. |
+| **ESLint 9** | `^9` | Automated static code quality and React hooks enforcement (`eslint-config-next`). |
+
+---
+
+### ⚙️ Backend — Autonomous Orchestration & REST Gateway
+
+| Technology | Version | Role & Why It Was Chosen |
+| :--- | :--- | :--- |
+| **Python** | `3.12+` | Core runtime uniting async API orchestration, regex/NLP extraction, deterministic statistical analytics, and document generation. |
+| **FastAPI** | `>=0.115` | High-performance async REST framework providing versioned `/api/v1` endpoints, dependency injection, automatic OpenAPI/Swagger docs, and streaming binary downloads. |
+| **Uvicorn** | `>=0.30` | Lightning-fast ASGI server powering local `--reload` development and production container workloads. |
+| **Pydantic v2 & `pydantic-settings`** | `>=2.6` | Strict request/response schema validation, typed `.env` loading, secret redaction, and safe readiness flags (`configured_integrations()`). |
+| **HTTPX** | `>=0.27` | Modern sync/async HTTP client powering Groq/OpenAI-compatible LLM calls, external web page extraction, and FastAPI `TestClient` integration tests. |
+
+---
+
+### 🤖 AI, LLM & Live Web Signal Acquisition
+
+| Technology | Role & Why It Was Chosen |
+| :--- | :--- |
+| **Groq API (`llama-3.3-70b-versatile`)** | Ultra-low-latency OpenAI-compatible LLM provider for structured JSON intent classification and decision-aligned task planning (auto-detected via `GROQ_API_KEY` or `gsk_` prefix). |
+| **Google Gemini (`google-genai >=1.0`)** | Native Google GenAI SDK support (`gemini-flash-lite-latest` / `gemini-2.5-flash`) with automatic fallback to deterministic classifiers so workflows never stall on quota errors. |
+| **OpenAI-Compatible Gateway (`LLM_BASE_URL`)** | Universal JSON completion adapter (`backend/app/core/llm_client.py`) supporting OpenRouter, Ollama (local), DeepSeek, Mistral, or OpenAI without code changes. |
+| **Tavily Search API (`tavily-python >=0.5`)** | Purpose-built AI search engine retrieving real-time authoritative web articles, titles, canonical URLs, and clean content excerpts — automatically falling back to clearly labeled `[MOCK]` sources when keys are unset. |
+
+---
+
+### 🗄️ Polyglot Knowledge Layer & Persistence
+
+| Technology | Role & Local / Production Strategy |
+| :--- | :--- |
+| **SQLAlchemy 2.0 ORM** | Declarative relational data layer managing all `mm_*` tables (sessions, specifications, iterations, tasks, state events, sources, documents, claims, evidence, metrics, trends, competitors, insights, opportunities, risks, recommendations, scenarios, reports). |
+| **SQLite / PostgreSQL 16** | Zero-setup **SQLite** for instant local dev & `pytest`; **PostgreSQL 16** via Docker Compose for production ACID concurrency. |
+| **Neo4j 5 / Local Graph Store** | Stores directed business relationships (`Company —[COMPETES_WITH]→ Company`, `Technology —[ENABLES]→ Product`, `Policy —[AFFECTS]→ Market`) with an in-process graph fallback when Neo4j is unconfigured. |
+| **Qdrant / Local Cosine Vector Store** | Indexes source excerpts and claims for **cross-session semantic retrieval** (`GET /api/v1/research/knowledge/search`), using an embedded TF-IDF cosine vector engine locally when Qdrant is absent. |
+| **Redis 7** | Optional distributed cache & rate-limit backend in Docker Compose (backed by an in-memory sliding-window rate limiter locally). |
+
+---
+
+### 📊 Quantitative Analytics, Reporting & Automation
+
+| Technology | Role & Why It Was Chosen |
+| :--- | :--- |
+| **Deterministic Python Analytics Engine** | Custom statistical modules (`market_sizing.py`, `trend_analyzer.py`, `competitor_analyzer.py`, `evaluator.py`) computing CAGR, TAM/SAM/SOM, linear regression R² forecasting (with insufficiency guardrails), and source-independence confidence scores. |
+| **`python-docx` (`>=1.1`)** | Programmatically builds formatted Microsoft Word (`.docx`) executive intelligence dossiers with structured tables, headings, `[S1]`–`[Sn]` citations, and epistemic tags. |
+| **Pure-Python PDF 1.4 Engine** | Zero-dependency multi-page PDF writer (`pdf_exporter.py`) generating valid `%PDF-1.4` reports with line wrapping, page footers, and cross-reference tables—no Cairo/WeasyPrint system C libraries needed. |
+| **n8n Workflow Automation** | Importable 20-node workflow ([workflows/marketmind_ai_complete_demo.n8n.json](workflows/marketmind_ai_complete_demo.n8n.json)) orchestrating health checks, research loops (`IF` gap branching), follow-up Q&A, and parallel PDF/DOCX binary exports. |
+| **Docker & Docker Compose** | Multi-stage `backend/Dockerfile` and `frontend/Dockerfile` with `HEALTHCHECK` probes plus a 6-service `docker-compose.yml` (`postgres`, `redis`, `neo4j`, `qdrant`, `backend`, `frontend`). |
+| **Pytest (`>=8.0`)** | 37 automated unit, integration, multi-industry E2E, restart-resilience, and security tests across all 10 phases. |
 
 ---
 
 ## 🏗️ System Architecture
 
-The agent orchestrates five core stages supervised by an autonomous **Recovery Engine**:
-
 ```mermaid
-flowchart LR
-    Q(["🎯 User Query"]) --> P["🧠 Adaptive Planner<br/>(Gemini API / Fallback)"]
-    P -->|4–7 Prioritized Tasks| M["📋 Research Manager<br/>(SQLite Task Queue)"]
-    M -->|Next Pending Task| R["🔍 Research Executor<br/>(Tavily Search API)"]
-    R -->|Save URLs & Excerpts| E[("🗄️ Persistent Memory<br/>(SQLite / SQLAlchemy)")]
-    R -.->|< 2 Sources Found| REC["🔄 Recovery Engine<br/>(Authority-Focused Retry)"]
-    REC -.->|Alternate Query| R
-    E --> A["⚖️ Evidence Auditor<br/>(Claim & Conflict Engine)"]
-    A -->|Unsupported / Conflict >15%| FB["📝 Plan Revision<br/>(needs_research)"]
-    FB -.->|Re-queue Task| M
-    A -->|Verified Evidence| G["📄 Report Generator<br/>(python-docx & Recharts BI)"]
+flowchart TB
+    UI["Layer 1 & 12: Next.js 16 Intelligence Command Center<br/>(8 Tabs: Overview · Market · Competitors · Opportunities · Evidence · KG · Q&A · Reports)"]
+    API["FastAPI Versioned Gateway (/api/v1)<br/>X-API-Key Auth · Rate Limiter · Security Headers · Telemetry (/health/metrics)"]
+
+    subgraph Control["Control & Decision Plane"]
+        INTENT["Layer 2: Intent & Decision Engine<br/>Groq / Gemini / Deterministic → ResearchSpecification"]
+        LOOP["Layer 10: Autonomous Research Feedback Loop<br/>Gap Prioritization · ResearchBudget Guardrails · Replanning"]
+        STRAT["Layer 11: Strategic Decision Intelligence<br/>0–100 Opportunity Scores · Risks · Scenarios · Recommendations"]
+    end
+
+    subgraph Acquisition["Signal Acquisition & Data Pipeline"]
+        ADAPT["Layer 4: SourceAdapter Registry<br/>Tavily Live · Web Extractor · Company Sites · Public Reports · Mock"]
+        PIPE["Layer 5: Fault-Tolerant Pipeline<br/>SSRF Guard → Clean → Canonicalize → Deduplicate → Extract"]
+    end
+
+    subgraph Knowledge["Unified Knowledge & Quantitative Plane"]
+        SQL[("PostgreSQL / SQLite<br/>Relational Persistence")]
+        GRAPH[("Neo4j / Local KG<br/>Entities & Edges")]
+        VEC[("Qdrant / Cosine Store<br/>Cross-Session Semantic Search")]
+        ANAL["Layers 7–9: Python Analytics · Trend Radar · Confidence Engine"]
+    end
+
+    REPORT["Layer 13: 16-Section Cited Report Exporter (DOCX & PDF)"]
+    N8N["n8n End-to-End Orchestration Workflow"]
+
+    UI <-->|REST / JSON & Binary Downloads| API
+    N8N <-->|HTTP / Webhook Automation| API
+    API --> INTENT --> LOOP
+    LOOP --> ADAPT --> PIPE
+    PIPE --> SQL & GRAPH & VEC
+    SQL & GRAPH & VEC --> ANAL
+    ANAL --> LOOP
+    ANAL --> STRAT --> API
+    SQL & STRAT --> REPORT
 ```
 
-### 🔄 Adaptive Feedback & Recovery Loops
-1. **Planner Fallback Loop:** If the Google Gemini API is unconfigured or experiences provider errors, the Planner seamlessly falls back to a deterministic 5-task domain decomposition so the workflow never stalls.
-2. **Search Recovery Loop:** When executing a research task, the Researcher starts with a `broad` search strategy. If fewer than `MIN_SOURCES_PER_TASK` (default: `2`) distinct sources are collected, the **Recovery Engine** automatically triggers an `authority_focused` retry targeting official reports and industry associations.
-3. **Audit-Driven Re-Planning Loop:** The **Auditor** extracts numeric claims (`%`, `crore`, `million`, `billion`, `units`, `vehicles`, `sales`) and groups them by metric, unit, time period, and scope definition. If claims conflict by `>15%` or lack corroborating sources, the Auditor marks the originating task as `needs_research`, increments the `PlanRevision` version with an explicit rationale, and routes it back to the Researcher.
+### Autonomous Research State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> CREATED
+    CREATED --> SPECIFYING: Parse business decision
+    SPECIFYING --> PLANNING: ResearchSpecification validated
+    PLANNING --> PLANNED: Prioritized tasks generated
+    PLANNED --> RESEARCHING: Signal acquisition started
+    RESEARCHING --> PROCESSING: Raw sources deduplicated
+    PROCESSING --> ANALYZING: KG, claims & vectors built
+    ANALYZING --> EVALUATING: Analytics & confidence scored
+    EVALUATING --> REPLANNING: Gaps found & budget remaining
+    REPLANNING --> RESEARCHING: Follow-up tasks dispatched
+    EVALUATING --> SYNTHESIZING: Stop threshold or budget met
+    SYNTHESIZING --> COMPLETED: Decisions & reports ready
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete 22-entity data model and subsystem interface contracts.
 
 ---
 
-## 🛠️ Technology Stack
+## 🔄 n8n Workflow Automation
 
-### 🖥️ Frontend (Analytics & Workspace UI)
-| Technology | Version | Purpose |
-| :--- | :--- | :--- |
-| **Next.js (App Router)** | `16.4.5` | React framework with Turbopack for fast, modern client/server rendering |
-| **React** | `19.3.0` | Component-driven interactive session workspace and state management |
-| **TypeScript** | `^5.0` | End-to-end static typing for API contracts, sessions, audits, and metrics |
-| **Tailwind CSS** | `^4.0` | Dark-mode slate UI styling and responsive dashboard layout |
-| **Recharts** | `^3.10.1` | Interactive Bar & Pie charts for source coverage and claim quality distributions |
+An importable **20-node n8n workflow** is included in [workflows/marketmind_ai_complete_demo.n8n.json](workflows/marketmind_ai_complete_demo.n8n.json) (see [workflows/README.md](workflows/README.md)):
 
-### ⚙️ Backend (Agent Orchestration & API)
-| Technology | Version | Purpose |
-| :--- | :--- | :--- |
-| **Python** | `3.12+` | Core runtime for multi-agent services, rule-assisted auditing, and reporting |
-| **FastAPI** | `>=0.115` | High-performance async REST API with automatic OpenAPI/Swagger documentation |
-| **Pydantic & Settings** | `>=2.6` | Strict request/response schema validation and `.env` configuration management |
-| **SQLAlchemy (ORM)** | `>=2.0` | Declarative relational mapping with eager loading (`selectinload`) |
-| **SQLite** | `3.x` | Zero-configuration persistent memory for sessions, tasks, evidence, and audits |
-| **Google GenAI SDK** | `>=1.0` | `gemini-flash-lite-latest` integration for structured JSON task decomposition |
-| **Tavily Python SDK** | `>=0.5` | Advanced-depth web search and excerpt extraction for research tasks |
-| **python-docx** | `>=1.1` | Automated generation of formatted, source-cited `.docx` intelligence reports |
-| **Pytest & HTTPX** | `>=8.0` | Comprehensive test suite covering planning, execution, auditing, and reporting |
+1. **Stage 1 (Intake & Health):** Configures query/industry/competitors and verifies `GET /api/v1/health/ready`.
+2. **Stage 2 (Intent, Acquisition & Knowledge):** Calls `POST /research` → `POST /acquire` → `POST /knowledge/build`.
+3. **Stage 3 (Analytics & Autonomous Loop):** Calls `POST /recalculate` → `GET /evaluation` → **`IF` node (`should_stop == false`)** → conditionally triggers `POST /continue`.
+4. **Stage 4 (Strategic Synthesis & Parallel Fan-Out):** Calls `POST /synthesize` and fans out simultaneously to Dashboard KPIs, Follow-Up Q&A (`POST /ask`), binary **PDF** export, and binary **DOCX** export.
 
 ---
 
-## ✨ Key Features & Member Ownership
+## 🔌 API Reference (`/api/v1`)
 
-The repository is structured around three tightly integrated feature boundaries:
+Interactive Swagger UI is served at `http://localhost:8000/docs`.
 
-| Module | Owner | Core Capabilities |
-| :--- | :---: | :--- |
-| **1. Adaptive Planner & Research Executor** | **Member 1** | • Decomposes business questions into 4–7 prioritized tasks via Gemini.<br>• Executes targeted Tavily web searches and deduplicates source URLs.<br>• Logs every `SearchAttempt` (strategy, result count, status, error).<br>• Performs automatic authority-focused retries when source counts are low. |
-| **2. Evidence Verification & Conflict Engine** | **Member 2** | • Extracts structured numeric claims, units, time periods (`FY2024`, etc.), and scope definitions.<br>• Evaluates comparable claims for **Corroboration** (`≤15%` variance), **Conflict** (`>15%` variance), **Evidence Gaps**, and **Context Differences**.<br>• Computes explainable **Quality Scores (0–100)** based on domain authority (`.gov.in`, `.org`, `.edu`), recency, relevance, and corroboration. |
-| **3. Persistent Memory & Business Intelligence** | **Member 3** | • Persists full session state in SQLite (`ResearchSession`, `ResearchTask`, `EvidenceItem`, `AuditRun`, `Claim`, `PlanRevision`, `AgentEvent`, `ReportArtifact`).<br>• Enables zero-duplication session resumption after server restarts.<br>• Renders Recharts BI visualizations and exports cited Word (`.docx`) reports. |
+### Observability & System Health
+| Method | Endpoint | Description |
+| :---: | :--- | :--- |
+| `GET` | `/api/v1/health` | Stable v1 health contract |
+| `GET` | `/api/v1/health/live` | Process liveness probe |
+| `GET` | `/api/v1/health/ready` | Database (`SELECT 1`) & live provider readiness (`groq`, `gemini`, `tavily`) |
+| `GET` | `/api/v1/health/metrics` | Request volume, route latency, DB entity counts & security posture |
+
+### MarketMind Autonomous Intelligence Endpoints
+| Method | Endpoint | Description |
+| :---: | :--- | :--- |
+| `POST` | `/api/v1/research` | Run Intent Engine, persist `ResearchSpecification`, and plan Iteration 1 tasks |
+| `GET` | `/api/v1/research` | List saved MarketMind research sessions |
+| `GET` | `/api/v1/research/{id}` | Retrieve full specification, tasks, iterations, and state transition audit log |
+| `GET` | `/api/v1/research/{id}/status` | Inspect state-machine status, allowed transitions, and budget consumption |
+| `POST` | `/api/v1/research/{id}/acquire` | Acquire, clean, and deduplicate web signals via `SourceAdapter` registry |
+| `GET` | `/api/v1/research/{id}/sources` | List canonicalized sources, credibility scores, and acquisition attempts |
+| `POST` | `/api/v1/research/{id}/knowledge/build` | Extract claims, entities, Knowledge Graph edges, signals, and vector chunks |
+| `GET` | `/api/v1/research/{id}/claims` | Inspect verified, conflicting, and unsupported claims with evidence links |
+| `GET` | `/api/v1/research/{id}/knowledge-graph` | Retrieve entity nodes and directed relationship edges |
+| `GET` | `/api/v1/research/{id}/signals` | List classified market signals and sentiments |
+| `GET` | `/api/v1/research/knowledge/search` | Cross-session semantic vector search |
+| `POST` | `/api/v1/research/{id}/recalculate` | Re-run Python quantitative analytics, trends, competitors, insights, and confidence |
+| `GET` | `/api/v1/research/{id}/analytics` | Retrieve market sizing, CAGR, trend stages, and guarded forecasts |
+| `GET` | `/api/v1/research/{id}/competitors` | Retrieve structured competitor benchmark profiles |
+| `GET` | `/api/v1/research/{id}/insights` | Retrieve evidence-traceable insights |
+| `GET` | `/api/v1/research/{id}/evaluation` | Evaluate coverage, prioritized evidence gaps, and stop criteria |
+| `POST` | `/api/v1/research/{id}/continue` | Execute bounded autonomous feedback cycles |
+| `POST` | `/api/v1/research/{id}/synthesize` | Generate opportunities, risks, scenarios, and recommendations |
+| `GET` | `/api/v1/research/{id}/opportunities` | Retrieve scored opportunities (`0–100`) and categorized risk register |
+| `GET` | `/api/v1/research/{id}/recommendations` | Retrieve prioritized recommendations and optimistic/base/pessimistic scenarios |
+| `GET` | `/api/v1/research/{id}/dashboard-overview` | Retrieve consolidated KPIs and Recharts data series |
+| `POST` | `/api/v1/research/{id}/ask` | Ask evidence-grounded follow-up questions against session memory |
+| `POST` | `/api/v1/research/{id}/export` | Download 16-section cited DOCX or PDF report (`{"format": "docx" \| "pdf"}`) |
+| `GET` | `/api/v1/research/{id}/reports` | List persisted DOCX/PDF export metadata for a session |
+
+*(Legacy `/api/v1/research-sessions/*` routes remain mounted for backward compatibility.)*
+
+---
+
+## 🚀 Quick Start
+
+### Option A — Local Development (Zero External Infra)
+
+```bash
+# 1. Configure backend environment (add GROQ_API_KEY or GEMINI_API_KEY + TAVILY_API_KEY for live mode)
+cp .env.example backend/.env
+
+# 2. Start FastAPI Backend (Terminal 1)
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --reload-dir app --port 8000
+
+# 3. Start Next.js Frontend (Terminal 2)
+cd frontend
+npm install
+npm run dev
+```
+
+Open **[http://localhost:3000](http://localhost:3000)** to launch the MarketMind Intelligence Workspace.
+
+> **No API keys yet?** Leave keys blank to run immediately in explicit **Mock Mode** (`[MOCK]` labeled sources). Add `GROQ_API_KEY` (or `GEMINI_API_KEY`) + `TAVILY_API_KEY` in `backend/.env` to switch automatically to **Live Providers Active**.
+
+### Option B — Full-Stack Docker Compose (PostgreSQL + Neo4j + Qdrant + Redis)
+
+```bash
+cp .env.example backend/.env
+docker compose up --build -d
+```
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for production hardening, `X-API-Key` authentication, observability probes, and troubleshooting.
+
+---
+
+## 🧪 Testing & Verification
+
+```bash
+# Backend unit, integration, multi-industry E2E, restart-resilience & security suite (37 tests)
+cd backend && .venv/bin/python -m pytest -v
+
+# Frontend ESLint & TypeScript/Next.js production build
+npm --prefix frontend run lint && npm --prefix frontend run build
+```
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-Autonomous-Multi-Source-Market-Research-Business-Intelligence-Agent/
-├── .env.example                     # Template for backend environment variables
-├── README.md                        # Project documentation
+├── .env.example                     # Safe environment variable template
+├── docker-compose.yml               # Full-stack Postgres + Redis + Neo4j + Qdrant + API + UI
 ├── docs/
-│   └── build_academic_report.py     # Script to generate the academic project report (.docx)
+│   ├── ARCHITECTURE.md              # 11-layer design, 22-entity schema & state machine
+│   ├── DEPLOYMENT.md                # Production runbook, probes & security checklist
+│   └── screenshots/                 # Live UI screenshots embedded in README
+├── workflows/
+│   ├── marketmind_ai_complete_demo.n8n.json  # Importable 20-node n8n workflow
+│   └── README.md                    # n8n import & Cloud tunnel guide
 ├── backend/
-│   ├── requirements.txt             # Python dependencies
+│   ├── Dockerfile                   # Production FastAPI container with HEALTHCHECK
+│   ├── requirements.txt
 │   ├── app/
-│   │   ├── main.py                  # FastAPI app factory, CORS, and /health endpoint
-│   │   ├── config.py                # Pydantic settings & environment configuration
-│   │   ├── api/
-│   │   │   └── research.py          # Versioned REST endpoints (/api/v1/research-sessions)
-│   │   ├── db/
-│   │   │   ├── database.py          # SQLAlchemy engine & session dependency
-│   │   │   └── models.py            # 9 persistent relational models
-│   │   ├── schemas/
-│   │   │   ├── research.py          # Session, Task, PlanRevision, and Event schemas
-│   │   │   ├── audit.py             # AuditRun, Claim, and Finding schemas
-│   │   │   └── dashboard.py         # Recharts dashboard metric schemas
-│   │   └── services/
-│   │       ├── planner.py           # Gemini task decomposition + offline fallback
-│   │       ├── research_service.py  # Session lifecycle, Tavily search & recovery logic
-│   │       ├── auditor.py           # Regex/rule-assisted claim extraction & conflict audit
-│   │       ├── dashboard.py         # Aggregation of task & quality score metrics
-│   │       └── report_generator.py  # Cited DOCX business intelligence report builder
-│   └── tests/                       # 6 Pytest suites for health, sessions, search, audit, BI, DOCX
+│   │   ├── main.py                  # App factory, CORS, security headers & telemetry middleware
+│   │   ├── core/                    # config, llm_client (Groq/Gemini), limits, security, observability
+│   │   ├── database/                # SQLAlchemy engine factory (SQLite/PostgreSQL)
+│   │   ├── models/                  # Relational ORM models (mm_* tables)
+│   │   ├── intelligence/            # Intent, Planner, Adapters, Pipeline, KG, Analytics, Loop, Strategy, Reports
+│   │   ├── services/                # Application orchestration services
+│   │   └── api/routes/              # /health/* and /research/* versioned endpoints
+│   └── tests/                       # 37 automated tests covering Phases 1–10 + legacy baseline
 └── frontend/
-    ├── package.json                 # Next.js 16, React 19, Tailwind v4, Recharts dependencies
-    ├── next.config.ts               # Turbopack & CSS loader configuration
+    ├── Dockerfile                   # Multi-stage Next.js production container with HEALTHCHECK
     └── src/
-        ├── app/                     # Next.js App Router layout, page, and global styles
-        └── components/
-            └── session-workspace.tsx # Interactive research dashboard & audit viewer
+        ├── app/                     # Next.js App Router entry & layout
+        ├── components/              # Executive Dashboard, Intake, KG, Analytics, Loop, Strategy panels
+        ├── services/                # Typed REST & binary export clients
+        ├── lib/                     # API fetch client & safe external URL validation
+        └── types/                   # Full TypeScript domain contracts
 ```
 
 ---
 
-## 🔌 API Reference
+## 📊 10-Phase Delivery Roadmap
 
-All endpoints are prefixed with `/api/v1`. Interactive Swagger documentation is available at `http://localhost:8000/docs` when the backend is running.
-
-| Method | Endpoint | Description |
-| :---: | :--- | :--- |
-| `GET` | `/api/v1/health` | Health check returning service status and API version (`v1`). |
-| `POST` | `/api/v1/research-sessions` | Create a new research session and generate the initial prioritized task plan. |
-| `GET` | `/api/v1/research-sessions` | List all saved research sessions ordered by most recently updated. |
-| `GET` | `/api/v1/research-sessions/{id}` | Retrieve full session details including tasks, search attempts, plan revisions, and events. |
-| `GET` | `/api/v1/research-sessions/{id}/dashboard` | Retrieve aggregated task status counts, source coverage, and quality distribution for charts. |
-| `POST` | `/api/v1/research-sessions/{id}/resume` | Mark an interrupted session as `in_progress` without repeating completed tasks. |
-| `POST` | `/api/v1/research-sessions/{id}/run` | Execute Tavily web research for the next `max_tasks` pending/needs_research tasks. |
-| `POST` | `/api/v1/research-sessions/{id}/audit` | Run the Evidence Auditor over collected sources, extract claims, and flag conflicts/gaps. |
-| `GET` | `/api/v1/research-sessions/{id}/report.docx` | Generate and download a cited Microsoft Word (`.docx`) intelligence report. |
-
-<details>
-<summary><b>📌 Example Request: Create a Research Session</b></summary>
-
-```bash
-curl -X POST "http://localhost:8000/api/v1/research-sessions" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "query": "Assess opportunities and risks in the Indian EV market."
-  }'
-```
-</details>
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- **Python** `3.12+`
-- **Node.js** `20+` and **npm**
-- *(Optional for live AI planning & web search)* **Google Gemini API Key** and **Tavily API Key**
-
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/Saurya-0301/Autonomous-Multi-Source-Market-Research-Business-Intelligence-Agent.git
-cd Autonomous-Multi-Source-Market-Research-Business-Intelligence-Agent
-```
-
-### 2️⃣ Configure Environment Variables
-Copy `.env.example` to `backend/.env` and add your server-side API keys:
-
-```bash
-cp .env.example backend/.env
-```
-
-```ini
-# backend/.env
-GEMINI_API_KEY=your_gemini_api_key_here
-TAVILY_API_KEY=your_tavily_api_key_here
-GEMINI_MODEL=gemini-flash-lite-latest
-MIN_SOURCES_PER_TASK=2
-MAX_RESEARCH_ATTEMPTS=2
-DATABASE_URL=sqlite:///./research_agent.db
-FRONTEND_ORIGIN=http://localhost:3000
-```
-> 🔒 **Security Note:** Keep API keys strictly inside `backend/.env`. Never expose them in `frontend/.env.local` or with a `NEXT_PUBLIC_` prefix.
-
-### 3️⃣ Setup & Start the Backend (FastAPI)
-
-**macOS / Linux:**
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --reload-dir app --port 8000
-```
-
-**Windows (PowerShell):**
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --reload-dir app --port 8000
-```
-
-### 4️⃣ Setup & Start the Frontend (Next.js)
-Open a second terminal:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### 5️⃣ Access the Application
-- 📊 **Frontend Dashboard:** [http://localhost:3000](http://localhost:3000)
-- 🩺 **API Health Check:** [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
-- 📚 **Interactive Swagger Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
-
----
-
-## 🧪 Testing & Verification
-
-Run the automated backend test suite (covering health checks, session persistence, search execution, recovery retries, claim auditing, dashboard metrics, and DOCX export) and frontend build checks:
-
-```bash
-# Run Backend Pytest Suite
-cd backend
-pytest
-
-# Run Frontend Linting & Production Build
-cd ../frontend
-npm run lint
-npm run build
-```
-
----
-
-## 📊 Five-Day MVP Roadmap
-
-| Milestone | Deliverable | Status |
+| Phase | Milestone | Status |
 | :---: | :--- | :---: |
-| **Day 1** | Runnable Next.js frontend & FastAPI backend, safe environment configuration, health check test | ✅ Completed |
-| **Day 2** | SQLite relational models, persistent research tasks, initial plan revisions, and session workspace | ✅ Completed |
-| **Day 3** | Google Gemini planner, Tavily source collection, persisted search attempts, and recovery retries | ✅ Completed |
-| **Day 4** | Rule-assisted Evidence Auditor, conflict/corroboration scoring, Recharts BI, and cited DOCX export | ✅ Completed |
-| **Day 5** | End-to-end Indian EV market intelligence demonstration and academic report generation | ✅ Completed |
-
----
-
-<div align="center">
-  <sub>Built as an original evidence-first multi-agent MVP inspired by Plan-and-Act and long-horizon agent architectures.</sub>
-</div>
+| **1** | Foundation (`core/`, `database/`, health/live/ready, Docker, UI shell) | ✅ Verified |
+| **2** | Research Session, Intent & Decision Engine, State Machine | ✅ Verified |
+| **3** | Signal Acquisition Adapters & Fault-Tolerant Data Pipeline | ✅ Verified |
+| **4** | Unified Knowledge Layer (SQL + Knowledge Graph + Cross-Session Vector Search) | ✅ Verified |
+| **5** | Quantitative Analytics, Trend Radar, Insights & Source-Independence Confidence Engine | ✅ Verified |
+| **6** | Bounded Autonomous Research Feedback Loop & Dynamic Replanning | ✅ Verified |
+| **7** | Strategic Decision Intelligence (Opportunities, Risks, Scenarios, Recommendations) | ✅ Verified |
+| **8** | 8-Tab Executive Intelligence Command Center & Evidence-Grounded Follow-Up Q&A | ✅ Verified |
+| **9** | 16-Section Cited DOCX & PDF Report Generator + Export History | ✅ Verified |
+| **10** | Runtime Telemetry (`/health/metrics`), Security Headers, Multi-Industry E2E Tests & n8n Workflow | ✅ Verified |

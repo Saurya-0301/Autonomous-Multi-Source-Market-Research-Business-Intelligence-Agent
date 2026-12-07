@@ -3,7 +3,7 @@
 import json
 from dataclasses import asdict, dataclass
 
-from google import genai
+from app.core.llm_client import generate_json_text
 
 
 @dataclass(frozen=True)
@@ -56,12 +56,15 @@ Return JSON only, with this exact shape:
 Priorities must be consecutive integers starting from 1. Include market sizing, policy or context,
 competitors, ecosystem constraints, and risks/opportunities when relevant. Do not make factual claims.
 """.strip()
-    client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(model=model, contents=prompt)
-    payload = _parse_json_response(response.text or "")
+    raw_text, used_provider = generate_json_text(
+        prompt,
+        api_key=api_key,
+        model=model,
+    )
+    payload = _parse_json_response(raw_text)
     tasks = _validate_tasks(payload.get("tasks"))
-    rationale = str(payload.get("rationale", "Gemini decomposed the research question."))[:1000]
-    return PlanningResult(tasks=tasks, rationale=rationale, mode="gemini")
+    rationale = str(payload.get("rationale", f"{used_provider} decomposed the research question."))[:1000]
+    return PlanningResult(tasks=tasks, rationale=rationale, mode=used_provider)
 
 
 def _parse_json_response(text: str) -> dict[str, object]:

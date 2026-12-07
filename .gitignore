@@ -1,4 +1,6 @@
 # Environment and editor state
+.DS_Store
+**/.DS_Store
 .env
 .env.*
 !.env.example

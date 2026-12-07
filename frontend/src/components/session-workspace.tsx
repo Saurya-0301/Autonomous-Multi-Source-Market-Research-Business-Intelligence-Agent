@@ -66,6 +66,7 @@ export default function SessionWorkspace() {
 
   useEffect(() => {
     void loadSessionHistory();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const busy = status === "loading" || status === "saving" || status === "running" || status === "auditing";

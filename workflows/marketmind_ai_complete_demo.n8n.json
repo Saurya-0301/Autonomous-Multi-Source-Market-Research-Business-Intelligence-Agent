@@ -1,0 +1,585 @@
+{
+  "name": "MarketMind AI — Complete Autonomous Intelligence Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1. Intake & Health Verification\nConfigures the business question and checks MarketMind AI backend readiness (`/api/v1/health/ready`).\n\n**Tip:** If n8n runs inside Docker, change `backend_url` in **Configure Research Input** to `http://host.docker.internal:8000/api/v1`.",
+        "height": 340,
+        "width": 640,
+        "color": 5
+      },
+      "id": "note-stage-1",
+      "name": "Sticky Note — Stage 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Intent, Signal Acquisition & Unified Knowledge Layer\n- **Layer 2:** Parses business decision & generates tasks (`POST /research`)\n- **Layers 4–5:** Live web search, cleaning & deduplication (`POST /acquire`)\n- **Layer 6:** Extracts entities, KG edges, claims & vectors (`POST /knowledge/build`)",
+        "height": 340,
+        "width": 760,
+        "color": 4
+      },
+      "id": "note-stage-2",
+      "name": "Sticky Note — Stage 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Analytics, Confidence & Autonomous Feedback Loop\n- **Layers 7–9:** Python TAM/CAGR, Trend Radar, Competitor Matrix & Confidence (`POST /recalculate`)\n- **Layer 10:** Gap evaluation (`GET /evaluation`) → **IF** `should_stop == false`, autonomously replans & executes follow-up cycle (`POST /continue`).",
+        "height": 470,
+        "width": 860,
+        "color": 3
+      },
+      "id": "note-stage-3",
+      "name": "Sticky Note — Stage 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Strategic Decisions, Dashboard Q&A & 16-Section Cited Exports\n- **Layer 11:** Opportunity scoring, risk register, scenarios & recommendations (`POST /synthesize`)\n- **Layers 12–13:** Parallel Dashboard KPIs, Follow-Up Q&A, plus **DOCX** and **PDF** binary dossier downloads.",
+        "height": 620,
+        "width": 860,
+        "color": 6
+      },
+      "id": "note-stage-4",
+      "name": "Sticky Note — Stage 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2260,
+        -220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "node-trigger",
+      "name": "Start MarketMind Demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-url",
+              "name": "backend_url",
+              "value": "http://localhost:8000/api/v1",
+              "type": "string"
+            },
+            {
+              "id": "cfg-query",
+              "name": "query",
+              "value": "Is the Indian electric two-wheeler and battery-swapping market a good opportunity for a startup entering in 2027?",
+              "type": "string"
+            },
+            {
+              "id": "cfg-industry",
+              "name": "industry",
+              "value": "electric_vehicles",
+              "type": "string"
+            },
+            {
+              "id": "cfg-geography",
+              "name": "geography",
+              "value": "India",
+              "type": "string"
+            },
+            {
+              "id": "cfg-horizon",
+              "name": "time_horizon",
+              "value": "2027",
+              "type": "string"
+            },
+            {
+              "id": "cfg-competitors",
+              "name": "competitors",
+              "value": "[\"Ola Electric\", \"Ather Energy\", \"Bajaj Auto\"]",
+              "type": "array"
+            },
+            {
+              "id": "cfg-followup",
+              "name": "followup_question",
+              "value": "What are the top entry opportunities, competitive threats, and regulatory risks?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-config",
+      "name": "Configure Research Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        140,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/health/ready",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-health",
+      "name": "1. Health & Readiness Probe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        340,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $('Configure Research Input').item.json.query, industry: $('Configure Research Input').item.json.industry, geography: $('Configure Research Input').item.json.geography, time_horizon: $('Configure Research Input').item.json.time_horizon, competitors: $('Configure Research Input').item.json.competitors }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "node-create",
+      "name": "2. Intent & Decision Engine",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/acquire",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"max_tasks\": 2, \"max_results_per_query\": 3}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "node-acquire",
+      "name": "3. Acquire Multi-Source Signals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        860,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/knowledge/build",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "node-knowledge",
+      "name": "4. Build Knowledge Graph & Claims",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/recalculate",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "node-analytics",
+      "name": "5. Analytics, Trends & Confidence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/evaluation",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-evaluate",
+      "name": "6. Evaluate Evidence Gaps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1640,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-should-continue",
+              "leftValue": "={{ $json.evaluation.should_stop }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-loop",
+      "name": "7. Gaps Found & Budget Left?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1860,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/continue",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"max_cycles\": 1, \"max_tasks_per_cycle\": 2}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "node-continue",
+      "name": "7a. Autonomous Replan & Research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2040,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/synthesize",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "node-synthesize",
+      "name": "8. Synthesize Strategic Decisions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2320,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/dashboard-overview",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-overview",
+      "name": "9a. Dashboard KPI Overview",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2600,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $('Configure Research Input').item.json.followup_question }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-ask",
+      "name": "9b. Evidence-Grounded Follow-Up Q&A",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2600,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/export",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"format\": \"pdf\"}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "report_pdf"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "node-export-pdf",
+      "name": "9c. Export 16-Section PDF Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2600,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configure Research Input').item.json.backend_url }}/research/{{ $('2. Intent & Decision Engine').item.json.id }}/export",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"format\": \"docx\"}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "report_docx"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "node-export-docx",
+      "name": "9d. Export 16-Section DOCX Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2600,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const overview = $input.first().json;\nconst created = $('2. Intent & Decision Engine').first().json;\nconst health = $('1. Health & Readiness Probe').first().json;\n\nreturn [\n  {\n    json: {\n      platform: 'MarketMind AI',\n      session_id: overview.session_id,\n      dashboard_url: 'http://localhost:3000',\n      query: overview.query,\n      state: overview.state,\n      extraction_mode: created.specification?.extraction_mode ?? 'unknown',\n      live_mode: !health.mock_mode,\n      providers: health.integrations,\n      industry: overview.industry,\n      geography: overview.geography,\n      time_horizon: overview.time_horizon,\n      kpis: {\n        completion_pct: Math.round((overview.completion_score || 0) * 100),\n        confidence_pct: Math.round((overview.evidence_confidence || 0) * 100),\n        sources_collected: overview.sources_count,\n        live_sources: overview.live_sources_count,\n        claims_verified: `${overview.verified_claims_count}/${overview.total_claims_count}`,\n        knowledge_graph: `${overview.graph_nodes_count} nodes / ${overview.graph_edges_count} edges`,\n        insights: overview.insights_count,\n        competitors: overview.competitors_count,\n        opportunities: overview.opportunities_count,\n        risks: overview.risks_count,\n        recommendations: overview.recommendations_count,\n        scenarios: overview.scenarios_count\n      }\n    }\n  }\n];"
+      },
+      "id": "node-summary",
+      "name": "10. Executive Demo Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        -140
+      ]
+    }
+  ],
+  "connections": {
+    "Start MarketMind Demo": {
+      "main": [
+        [
+          {
+            "node": "Configure Research Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Research Input": {
+      "main": [
+        [
+          {
+            "node": "1. Health & Readiness Probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Health & Readiness Probe": {
+      "main": [
+        [
+          {
+            "node": "2. Intent & Decision Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Intent & Decision Engine": {
+      "main": [
+        [
+          {
+            "node": "3. Acquire Multi-Source Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Acquire Multi-Source Signals": {
+      "main": [
+        [
+          {
+            "node": "4. Build Knowledge Graph & Claims",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Build Knowledge Graph & Claims": {
+      "main": [
+        [
+          {
+            "node": "5. Analytics, Trends & Confidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Analytics, Trends & Confidence": {
+      "main": [
+        [
+          {
+            "node": "6. Evaluate Evidence Gaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Evaluate Evidence Gaps": {
+      "main": [
+        [
+          {
+            "node": "7. Gaps Found & Budget Left?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. Gaps Found & Budget Left?": {
+      "main": [
+        [
+          {
+            "node": "7a. Autonomous Replan & Research",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "8. Synthesize Strategic Decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7a. Autonomous Replan & Research": {
+      "main": [
+        [
+          {
+            "node": "8. Synthesize Strategic Decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. Synthesize Strategic Decisions": {
+      "main": [
+        [
+          {
+            "node": "9a. Dashboard KPI Overview",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "9b. Evidence-Grounded Follow-Up Q&A",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "9c. Export 16-Section PDF Report",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "9d. Export 16-Section DOCX Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9a. Dashboard KPI Overview": {
+      "main": [
+        [
+          {
+            "node": "10. Executive Demo Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": [
+    {
+      "name": "MarketMind AI"
+    }
+  ]
+}
+
